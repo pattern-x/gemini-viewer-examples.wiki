@@ -63,7 +63,10 @@ const model2 = {
     ],
 };
 ```
-Run example page, we probably still cannot find the dxf data in threejs scene although it is successfully loaded. Notice that the dxf data could be defined with a offset far from origin (0, 0), so we'll need to apply an offset to the matrix. We can open the dxf with a viewer (AutoCAD, etc.) Then check the lower left coner of the data, we can find the coordinate is (1831340, 456910). Since it is in Milimeter, it is (1831.340, 456.910) in meter. As y is changed to -z for threejs scene. So the offset should be x: -1831.340, z: 456.910. Then the new matrix is:
+Run example page, we probably still cannot find the dxf data in threejs scene although it is successfully loaded. Notice that the dxf data could be defined with a offset far from origin (0, 0), so we'll need to apply an offset to the matrix. We can open the dxf with a viewer (AutoCAD, etc.) Then check the lower left coner of the data, we can find the coordinate is (1831340, 456910). 
+![image](https://github.com/pattern-x/gemini-viewer-examples/assets/5109394/bb57d505-5294-4303-bd2f-5f505e84b095)
+
+Since it is in Milimeter, it is (1831.340, 456.910) in meter. As y is changed to -z for threejs scene. So the offset should be x: -1831.340, z: 456.910. Then the new matrix is:
 ```
 [0.001, 0, 0, 0,
  0, 0, -0.001, 0,
