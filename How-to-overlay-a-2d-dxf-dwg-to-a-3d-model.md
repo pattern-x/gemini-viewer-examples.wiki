@@ -18,6 +18,7 @@ await viewer.loadModel(model2);
 ```
 
 Run the sample page, we can see:
+
 ![image](https://github.com/pattern-x/gemini-viewer-examples/assets/5109394/b3bd6544-0b16-4931-904e-36fd7a53da55)
 
 But we cannot see the dxf, why? let's continue...
@@ -70,6 +71,7 @@ Run example page, we probably still cannot find the dxf data in threejs scene al
  -1831.340, 0, 456.910, 1]
 ```
 Run the example page again, then we can see this:
+
 ![image](https://github.com/pattern-x/gemini-viewer-examples/assets/5109394/f3a4f25c-b008-4db4-ad3b-3ff2a76b8589)
 
 Let's try to change the elevation of the dxf data for a better view. Of couse, we can also dynamically change its elevation. I'd like to set the elevation to 17, that is about the height of the building.
@@ -80,6 +82,7 @@ Let's try to change the elevation of the dxf data for a better view. Of couse, w
  -1831.340, 17, 456.910, 1]
 ```
 Now, it look like:
+
 ![image](https://github.com/pattern-x/gemini-viewer-examples/assets/5109394/668cd2ce-30f9-41d5-af7f-60734287cbc4)
 
 
@@ -108,3 +111,26 @@ viewer.setDracoDecoderPath(decoderPath);
 await viewer.loadModel(model1);
 await viewer.loadModel(model2);
 ```
+
+# Overlaying an elevation view dxf with 3d model
+It is even more complex to overlay an elevation view. We expect an elevation view to be xz or yz plane in z-up coordinate system. Since threejs is y-up, we need to convert it to xy or zy plane.
+Here is one more example, here is the final matrix and screenshot:
+
+```
+const model1 = {
+    "name": "building2",
+    "src": "./demo/models/gltf/building2.glb"
+};
+const model2 = {
+    "id": "building2_elevation_view",
+    "src": "./demo/models/dxf/building2_elevation_view.dxf",
+    "matrix": [
+        0, 0, 0.001, 0, // the dxf is in "mm", and gltf is in "meter", so need to set scale 0.001
+        0, 0.001, 0, 0,
+        0.001, 0, 0, 0, // swap x and z
+        -177, 9921, -3538, 1 // also need to consider the base point
+    ]
+};
+```
+
+![image](https://github.com/pattern-x/gemini-viewer-examples/assets/5109394/72d39d46-4128-46a4-a1ff-87d68b90b91d)
