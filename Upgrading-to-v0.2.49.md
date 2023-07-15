@@ -1,6 +1,7 @@
 
 # Major changes for v0.2.49
-## Converted several module settings to plugin, including
+
+## Converted several settings to plugin
 * enableNavCube, use NavCubePlugin instead
 * enableAxisGizmo, use AxisGizmoPlugin instead
 * enableStats (for debug), use StatsPlugin instead
