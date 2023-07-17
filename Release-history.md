@@ -1,5 +1,13 @@
 
-# Major changes for v0.2.49
+# v0.2.50
+* Added GroundGridPlugin
+* Added GroundGrassPlugin
+* Added ScreenshotPlugin
+* Fixed some bugs.
+
+***
+
+# v0.2.49
 
 ## Moved some settings to plugins
 * enableNavCube, use NavCubePlugin instead
