@@ -1,4 +1,13 @@
 
+# v0.2.51
+* Added progress for BimViewer (Add enableProgressBar: true, in viewer config)
+* Added progress for adding/creating object edges
+* Refined SkyboxPlugin
+* Refined OSnapHelper.handleSnap
+* Fixed some bugs.
+
+***
+
 # v0.2.50
 * Added GroundGridPlugin
 * Added GroundGrassPlugin
