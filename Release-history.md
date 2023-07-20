@@ -6,6 +6,8 @@
 * Refined OSnapHelper.handleSnap
 * Fixed some bugs.
 
+[PR](https://github.com/pattern-x/gemini-viewer-examples/pull/107)
+
 ***
 
 # v0.2.50
